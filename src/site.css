@@ -10,6 +10,66 @@
   transform: scale(1.545) translateY(20%);
   transform-origin: center bottom;
 }
+.hero-navigation {
+  gap: clamp(12px, 2vw, 32px);
+  padding: 10px 16px;
+  background: #000;
+  border-radius: 999px;
+}
+.resume-section {
+  padding: 80px 24px;
+  scroll-margin-top: 24px;
+}
+.resume-content {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+.resume-heading-wrap {
+  display: inline-block;
+  padding: 16px 48px;
+  border: 4px solid #000;
+  margin-bottom: 32px;
+}
+.resume-heading-wrap h2 {
+  font-size: clamp(24px, 3vw, 30px);
+  letter-spacing: 0.1em;
+}
+.resume-content p {
+  color: #4b5563;
+  font-size: 18px;
+  line-height: 1.6;
+}
+.resume-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+}
+.resume-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid #111827;
+  border-radius: 8px;
+  color: #111827;
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.resume-download {
+  background: #111827;
+  color: #fff;
+}
+.resume-action:hover {
+  background: #e5e7eb;
+  color: #111827;
+}
 /* Give the portrait and introduction their own space on phones. */
 @media (max-width: 767px) {
   .portfolio-hero {

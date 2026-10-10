@@ -8,6 +8,7 @@ const navigation = [
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
   { id: "portfolio", label: "Portfolio" },
+  { id: "resume", label: "Resume" },
 ];
 export function Hero() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);

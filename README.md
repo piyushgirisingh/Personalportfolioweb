@@ -32,16 +32,20 @@ write app-specific CSS in `src/site.css` or the relevant component stylesheet.
 
 ## Updating the portfolio
 
-| Content                                   | File                         |
-| ----------------------------------------- | ---------------------------- |
-| Experience titles, dates, bullets, photos | `src/data/experiences.ts`    |
-| Project descriptions, technologies, links | `src/data/projects.ts`       |
-| Skill categories and logos                | `src/data/skills.ts`         |
-| Introduction and capabilities             | `src/components/About.tsx`   |
-| Hero and navigation                       | `src/components/Hero.tsx`    |
-| Contact details                           | `src/components/Contact.tsx` |
-| Experience photos                         | `public/experience/`         |
-| Local technology logos                    | `public/logos/`              |
+| Content                                   | File                             |
+| ----------------------------------------- | -------------------------------- |
+| Experience titles, dates, bullets, photos | `src/data/experiences.ts`        |
+| Project descriptions, technologies, links | `src/data/projects.ts`           |
+| Skill categories and logos                | `src/data/skills.ts`             |
+| Introduction and capabilities             | `src/components/About.tsx`       |
+| Hero and navigation                       | `src/components/Hero.tsx`        |
+| Contact details                           | `src/components/Contact.tsx`     |
+| Experience photos                         | `public/experience/`             |
+| Local technology logos                    | `public/logos/`                  |
+| Downloadable resume                       | `public/resume/Piyush_Singh.pdf` |
+
+Replace the PDF at the same path to update both the View Resume and Download
+PDF links. The Resume navigation item leads to the section above Contact.
 
 `src/App.tsx` composes the sections. Each section has one active component;
 there are no parallel legacy versions of the portfolio content.

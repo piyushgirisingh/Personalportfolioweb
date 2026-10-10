@@ -5,6 +5,7 @@ import { Skills } from "./components/Skills";
 import { Projects } from "./components/Projects";
 import { Experience } from "./components/Experience";
 import { Contact } from "./components/Contact";
+import { Resume } from "./components/Resume";
 import { Divider } from "./components/Divider";
 import { setupPortfolioMotion } from "./lib/motion";
 import "./motion.css";
@@ -41,6 +42,7 @@ export default function App() {
           </section>
         </div>
       </div>
+      <Resume />
       <Contact />
     </main>
   );
