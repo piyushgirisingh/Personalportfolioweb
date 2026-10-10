@@ -3,7 +3,61 @@
   min-height: 760px;
 }
 .hero-intro {
+  top: 43%;
   max-width: min(32rem, calc(100% - 4rem));
+}
+.hero-portrait img {
+  transform: scale(1.545) translateY(20%);
+  transform-origin: center bottom;
+}
+/* Give the portrait and introduction their own space on phones. */
+@media (max-width: 767px) {
+  .portfolio-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+    height: auto;
+    min-height: 100svh;
+    padding: 112px 24px 40px;
+  }
+  .hero-backdrop {
+    display: none;
+  }
+  .hero-menu-toggle {
+    color: #111827;
+  }
+  .hero-intro {
+    position: relative;
+    top: auto;
+    left: auto;
+    order: 1;
+    width: 100%;
+    max-width: 400px;
+  }
+  .hero-intro h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+  .hero-intro .social-links {
+    margin-top: 1.5rem;
+  }
+  .hero-portrait {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(100%, 400px);
+    height: auto;
+    aspect-ratio: 6 / 5;
+    flex-shrink: 0;
+    border-radius: 20px;
+    background: #111827;
+  }
+  .hero-portrait img {
+    position: absolute;
+    inset: 0;
+    object-fit: cover;
+    transform: none;
+  }
 }
 .college-logos {
   display: grid;

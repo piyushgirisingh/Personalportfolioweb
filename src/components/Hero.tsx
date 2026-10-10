@@ -22,7 +22,7 @@ export function Hero() {
 
       {/* Right Side - Black with Diagonal Cut */}
       <div
-        className="absolute inset-0 bg-black origin-top-right"
+        className="hero-backdrop absolute inset-0 bg-black origin-top-right"
         style={{
           clipPath: "polygon(60% 0, 100% 0, 100% 100%, 45% 100%)",
         }}
@@ -65,7 +65,7 @@ export function Hero() {
         aria-label={mobileMenuOpen ? "Close navigation" : "Open navigation"}
         aria-expanded={mobileMenuOpen}
         aria-controls="mobile-navigation"
-        className="md:hidden absolute top-8 right-8 z-30 text-white"
+        className="hero-menu-toggle md:hidden absolute top-8 right-8 z-30 text-white"
       >
         {mobileMenuOpen ? (
           <X className="size-6" />
@@ -104,10 +104,7 @@ export function Hero() {
       )}
 
       {/* Left Content */}
-      <div
-        className="hero-intro absolute left-8 md:left-24 z-10 max-w-lg"
-        style={{ top: "43%" }}
-      >
+      <div className="hero-intro absolute left-8 md:left-24 z-10 max-w-lg">
         <p className="text-lg md:text-xl text-gray-600 mb-2" data-reveal="up">
           Hi, I am
         </p>
@@ -199,7 +196,7 @@ export function Hero() {
 
       {/* Right Content - Photo */}
       <div
-        className="absolute right-0 bottom-0 z-10 w-1/2 h-4/5 hidden md:block overflow-hidden"
+        className="hero-portrait absolute right-0 bottom-0 z-10 w-1/2 h-4/5 overflow-hidden"
         data-reveal="photo"
         data-reveal-delay="140"
       >
@@ -209,10 +206,6 @@ export function Hero() {
           height={1183}
           alt="Piyush Singh - Professional portrait"
           className="w-full h-full object-cover"
-          style={{
-            transform: "scale(1.545) translateY(20%)",
-            transformOrigin: "center bottom",
-          }}
         />
       </div>
     </section>
