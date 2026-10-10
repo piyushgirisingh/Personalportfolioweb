@@ -1,0 +1,145 @@
+:root {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Visible by default; the observer opts individual elements into motion. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    transition:
+      opacity 800ms var(--motion-ease) var(--reveal-delay, 0ms),
+      transform 800ms var(--motion-ease) var(--reveal-delay, 0ms);
+  }
+  [data-reveal][data-reveal-state="pending"] {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+    transition: none;
+  }
+  [data-reveal="photo"][data-reveal-state="pending"] {
+    transform: translate3d(0, 24px, 0) scale(0.96);
+  }
+  [data-reveal="heading"][data-reveal-state="pending"] {
+    transform: translate3d(0, 22px, 0) scale(0.98);
+  }
+  [data-reveal-state="visible"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .experience-photo,
+  .college-logo,
+  .skill-logo,
+  .social-links a,
+  .project-link,
+  .contact-button,
+  .capability-icon {
+    transition:
+      opacity 800ms var(--motion-ease) var(--reveal-delay, 0ms),
+      transform 800ms var(--motion-ease) var(--reveal-delay, 0ms),
+      translate 400ms var(--motion-ease),
+      scale 500ms var(--motion-ease),
+      box-shadow 400ms ease,
+      background-color 250ms ease,
+      color 250ms ease;
+  }
+  .project-link svg,
+  .social-links svg {
+    transition: transform 400ms var(--motion-ease);
+  }
+  .project-tile,
+  .experience-tile {
+    position: relative;
+    isolation: isolate;
+    transition:
+      opacity 800ms var(--motion-ease) var(--reveal-delay, 0ms),
+      transform 800ms var(--motion-ease) var(--reveal-delay, 0ms),
+      translate 450ms var(--motion-ease),
+      box-shadow 450ms ease,
+      border-color 450ms ease;
+  }
+  [data-hover-card]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      420px circle at var(--pointer-x, 50%) var(--pointer-y, 0%),
+      rgb(59 130 246 / 7%),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 400ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .project-tile:hover,
+    .experience-tile:hover {
+      translate: 0 -7px;
+      box-shadow: 0 22px 44px -20px rgb(15 23 42 / 28%);
+      border-color: #bac9df;
+    }
+    [data-hover-card]:hover::after {
+      opacity: 1;
+    }
+    .experience-photo:hover {
+      translate: 0 -3px;
+    }
+    .skill-item:hover .skill-logo {
+      translate: 0 -8px;
+      scale: 1.08;
+    }
+    .college-logo:hover {
+      translate: 0 -4px;
+      box-shadow: 0 12px 24px -12px rgb(15 23 42 / 30%);
+    }
+    .social-links a:hover {
+      translate: 0 -5px;
+      box-shadow: 0 10px 20px -8px rgb(15 23 42 / 30%);
+    }
+    .social-links a:hover svg {
+      transform: rotate(-8deg);
+    }
+    .project-link:hover,
+    .contact-button:hover {
+      translate: 0 -2px;
+    }
+    .project-link:hover svg {
+      transform: translate(2px, -2px);
+    }
+    .capability:hover .capability-icon {
+      translate: 0 -5px;
+      scale: 1.06;
+    }
+    .hero-navigation button:not(.contact-button)::after {
+      content: "";
+      display: block;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 350ms var(--motion-ease);
+    }
+    .hero-navigation button:hover::after {
+      transform: scaleX(1);
+    }
+  }
+  .project-tile:focus-within {
+    border-color: #2563eb;
+  }
+  [data-reveal]:focus-within {
+    transition-duration: 0ms;
+  }
+}
+
+/* Preference changes and printing reveal everything immediately. */
+@media (prefers-reduced-motion: reduce), print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    transition: none !important;
+  }
+  [data-hover-card]::after {
+    display: none;
+  }
+}

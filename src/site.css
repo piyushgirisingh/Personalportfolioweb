@@ -1,0 +1,62 @@
+/* App-specific rules. index.css contains the original exported utility styles. */
+.portfolio-hero {
+  min-height: 760px;
+}
+.hero-intro {
+  max-width: min(32rem, calc(100% - 4rem));
+}
+.college-logos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(0.5rem, 1vw, 1rem);
+  width: min(100%, 500px);
+  margin-top: 1.5rem;
+}
+.college-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 72px;
+  padding: clamp(8px, 1vw, 12px);
+  background: #fff;
+  border-radius: 6px;
+}
+.college-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,72 +1,44 @@
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
-
+import { skillCategories } from "../data/skills";
 export function Skills() {
-  const skillCategories = [
-    {
-      category: "Languages",
-      skills: ["Java", "C/C++", "Python", "HTML/CSS", "JavaScript", "SQL"]
-    },
-    {
-      category: "Frameworks",
-      skills: ["React.js", "Node.js", "Flask", "JUnit", "WordPress", "Material-UI", "FastAPI", "Streamlit"]
-    },
-    {
-      category: "Developer Tools",
-      skills: ["Git", "Docker", "TravisCI", "Google Cloud Platform", "Power BI", "AWS", "Vercel", "PyCharm"]
-    },
-    {
-      category: "Libraries",
-      skills: ["NumPy", "Matplotlib", "pandas", "TensorFlow", "Hugging Face", "scikit-learn"]
-    }
-  ];
-
   return (
-    <section id="skills" className="py-20 px-4 bg-white">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl mb-12 text-center">Technical Skills</h2>
-        
-        <div className="grid md:grid-cols-2 gap-6">
-          {skillCategories.map((category, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <CardTitle>{category.category}</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill, i) => (
-                    <span
-                      key={i}
-                      className="px-3 py-1 bg-gray-100 rounded-md text-sm"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+    <section id="skills" className="bg-white py-20 px-8 md:px-24">
+      <div className="max-w-5xl mx-auto">
+        {skillCategories.map((category, index) => (
+          <div
+            key={category.title}
+            className={index < skillCategories.length - 1 ? "mb-16" : undefined}
+          >
+            <h3 className="text-2xl mb-8 tracking-wide" data-reveal="heading">
+              {category.title}
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
+              {category.skills.map((skill, skillIndex) => (
+                <div
+                  key={skill.name}
+                  className="skill-item flex flex-col items-center"
+                  data-reveal="up"
+                  data-reveal-delay={(skillIndex % 4) * 65}
+                >
+                  <div className="skill-logo w-20 h-20 mb-4 flex items-center justify-center">
+                    <img
+                      src={skill.logo}
+                      alt={skill.name}
+                      width={80}
+                      height={80}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full"
+                      style={{ objectFit: "contain" }}
+                    />
+                  </div>
+                  <span className="text-sm text-gray-600 tracking-wide">
+                    {skill.label}
+                  </span>
                 </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        <div className="mt-12 p-6 bg-blue-50 rounded-lg">
-          <h3 className="text-xl mb-4 text-center">Product Management Interests</h3>
-          <div className="flex flex-wrap gap-3 justify-center">
-            {[
-              "User Research",
-              "Product Strategy",
-              "Data-Driven Decision Making",
-              "Agile Methodologies",
-              "Cross-functional Collaboration",
-              "AI/ML Product Development"
-            ].map((interest, i) => (
-              <span
-                key={i}
-                className="px-4 py-2 bg-white rounded-lg shadow-sm"
-              >
-                {interest}
-              </span>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        ))}
       </div>
     </section>
   );

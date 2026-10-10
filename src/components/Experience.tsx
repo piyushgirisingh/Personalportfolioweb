@@ -1,67 +1,107 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
-import { Badge } from "./ui/badge";
+import { useState } from "react";
+import { Camera, MapPin } from "lucide-react";
+import { experiences, type ExperienceEntry } from "../data/experiences";
+import "./Experience.css";
 
-export function Experience() {
-  const experiences = [
-    {
-      title: "Undergraduate Researcher",
-      organization: "OURC8@DFW",
-      location: "Arlington, TX",
-      period: "Feb. 2025 – Mar. 2025",
-      highlights: [
-        "Researched the robustness of text summarization models by applying adversarial attacks and analyzing their impact using Hugging Face and ROUGE scores.",
-        "Explored AI model evaluation techniques to assess reliability and performance.",
-        "Recommended improvements to prompt templates after observing a 10-15% drop in ROUGE recall on adversarial samples."
-      ]
-    },
-    {
-      title: "Data Analytics Intern",
-      organization: "City of Irving",
-      location: "Irving, TX",
-      period: "Sep. 2023 – Dec. 2023",
-      highlights: [
-        "Contributed 4 key solutions including smart parking sensors, interactive kiosks and footfall analytics using IoT to enhance visitor experience.",
-        "Proposed 8 key solutions including smart parking sensors, interactive kiosks and footfall analytics using IoT to enhance visitor experience.",
-        "Collaborated with a 4-member team; used Trello and agile methods to reduce restroom downtime by 15-20% based on benchmarks from similar city installations using occupancy sensors and Power BI."
-      ]
-    }
-  ];
+function ExperiencePhoto({ experience }: { experience: ExperienceEntry }) {
+  const [failed, setFailed] = useState(false);
+  const photo = experience.photo;
 
   return (
-    <section id="experience" className="py-20 px-4 bg-gray-50">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl mb-12 text-center">Experience</h2>
-        
-        <div className="grid gap-6">
-          {experiences.map((exp, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
-              <CardHeader>
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2">
-                  <div>
-                    <CardTitle>{exp.title}</CardTitle>
-                    <CardDescription className="text-base mt-1">
-                      {exp.organization} • {exp.location}
-                    </CardDescription>
-                  </div>
-                  <Badge variant="secondary" className="self-start">
-                    {exp.period}
-                  </Badge>
+    <div
+      className="experience-photo"
+      data-reveal="photo"
+      data-reveal-delay="120"
+      style={
+        photo && !failed
+          ? { aspectRatio: `${photo.width} / ${photo.height}` }
+          : undefined
+      }
+    >
+      {photo && !failed ? (
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          loading="lazy"
+          width={photo.width}
+          height={photo.height}
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <div className="experience-photo-placeholder">
+          <Camera size={28} strokeWidth={1.25} aria-hidden="true" />
+          <span className="experience-photo-organization">
+            {experience.organization}
+          </span>
+          <span className="experience-photo-caption">Photo coming soon</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function Experience() {
+  return (
+    <section
+      id="experience"
+      className="experience-section"
+      aria-labelledby="experience-heading"
+    >
+      <div className="experience-heading-wrap" data-reveal="heading">
+        <h2 id="experience-heading">EXPERIENCE</h2>
+      </div>
+      <p className="experience-intro" data-reveal="up" data-reveal-delay="80">
+        My experience, from most recent to earliest.
+      </p>
+      <ol className="experience-list">
+        {experiences.map((experience) => (
+          <li key={experience.id}>
+            <article
+              className="experience-tile"
+              data-reveal="up"
+              data-hover-card
+              aria-labelledby={`${experience.id}-title`}
+            >
+              <ExperiencePhoto
+                key={experience.photo?.src ?? experience.id}
+                experience={experience}
+              />
+              <div className="experience-content">
+                <div className="experience-period-row">
+                  <p className="experience-period">{experience.period}</p>
+                  {experience.current && (
+                    <span className="experience-current">Current</span>
+                  )}
                 </div>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-2">
-                  {exp.highlights.map((highlight, i) => (
-                    <li key={i} className="flex gap-2">
-                      <span className="text-primary mt-1">•</span>
-                      <span className="text-muted-foreground">{highlight}</span>
-                    </li>
+                <h3 id={`${experience.id}-title`}>{experience.title}</h3>
+                <p className="experience-company">
+                  {experience.organization}
+                  {experience.companyDetail && (
+                    <span> · {experience.companyDetail}</span>
+                  )}
+                </p>
+                <p className="experience-location">
+                  <MapPin size={16} aria-hidden="true" />
+                  {experience.location}
+                </p>
+                {experience.note && (
+                  <p className="experience-note">{experience.note}</p>
+                )}
+                <ul className="experience-highlights">
+                  {experience.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
                   ))}
                 </ul>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </div>
+                <ul className="experience-skills" aria-label="Skills and tools">
+                  {experience.skills.map((skill) => (
+                    <li key={skill}>{skill}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }
